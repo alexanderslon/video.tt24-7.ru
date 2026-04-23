@@ -1,0 +1,13 @@
+	var bg2 = "images/img/bg2.jpg";
+var bg3 = "images/img/bg3.jpg";
+var bg4 = "images/img/bg4.jpg";
+	var co1 = 1127;
+	var co2 = 126;
+	var co3 = 59;
+	var co4 = 12;
+	var co5 = 7;
+	var co10 = Math.ceil(1127/1.5);
+	var co20 = Math.ceil(126/2);
+	var co30 = Math.ceil(59/2);
+	var co40 = Math.ceil(5/5);
+	var co50 = Math.ceil(7/5);

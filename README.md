@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VIDEO24-7 (Next.js)
 
-## Getting Started
+Лендинг перенесён с HTML/PHP: разметка и ассеты в `legacy/` и `public/`, страницы собираются в `app/`.
 
-First, run the development server:
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открыть [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Продакшен: `npm run build` и `npm run start` (нужен Node.js на сервере или хостинг вроде Vercel).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Почта
 
-## Learn More
+Скопируйте `.env.example` в `.env.local` и задайте SMTP. Без `SMTP_HOST` заявки не уходят на почту, но формы в браузере получают успешный ответ (как при старом PHP на хостинге с `mail()`).
 
-To learn more about Next.js, take a look at the following resources:
+## Структура
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/page.tsx`, `installation`, `services` — контент из `legacy/*.html` через `LegacyHtml`.
+- `app/api/zakaz`, `app/api/calk` — приём форм (раньше `zakaz.php`, `calk.php`).
+- `public/images`, `public/storage` — статика.
